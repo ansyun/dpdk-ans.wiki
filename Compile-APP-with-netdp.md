@@ -8,3 +8,5 @@
 *  $ export RTE_TARGET=x86_64-native-linuxapp-gcc
 
 ### 2. Compile your app with netdp lib
+* Download librte_netdp from [netdb repository](https://github.com/dpdk-net/netdp.git) 
+* Copy librte_netdp directory to your working directly, for example: home/mytest/librte_netdp/

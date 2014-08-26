@@ -1,55 +1,55 @@
 When your app startup, shall initialize netdp after DPDK init.
 Example code:
 
-/* Include head file */
+`/* Include head file */`
 
-#include "netdp_init.h"  
+`#include "netdp_init.h"  `
 
-/* Init ethernet table, IP address table and routing table */
+`/* Init ethernet table, IP address table and routing table */`
 
-netdp_init();
+`netdp_init();`
 
-/* Register a function for NETDP to malloc rte_mbuf from mbuf pool. for example alloc_mbuf.
- * Register a function for NETDP to send packet to ether queue.
- */
+`/* Register a function for NETDP to malloc rte_mbuf from mbuf pool. for example alloc_mbuf.`
+ `* Register a function for NETDP to send packet to ether queue.`
+ `*/`
 
-netdp_register(send_single_packet,  alloc_mbuf);
+`netdp_register(send_single_packet,  alloc_mbuf);`
 
-void alloc_mbuf(uint8_t lcore_id, struct rte_mbuf **m)
-{
-   int socketid = 0;
-   if (numa_on)
-   	socketid = rte_lcore_to_socket_id(lcore_id);
-   else
-   	socketid = 0;
-   // Allocate a work queue entry
-   if(NULL == pktmbuf_pool[socketid] )
-   {
-   	printf("arprequest: pool is null  %d \r\n", socketid);
-	*m = NULL;
-	return;
-   }
- *m = rte_pktmbuf_alloc(pktmbuf_pool[socketid]);
-  return ;
-}
+`void alloc_mbuf(uint8_t lcore_id, struct rte_mbuf **m)`
+`{`
+   `int socketid = 0;`
+   `if (numa_on)`
+   	`socketid = rte_lcore_to_socket_id(lcore_id);`
+   `else`
+   	`socketid = 0;`
+   `// Allocate a work queue entry`
+   `if(NULL == pktmbuf_pool[socketid] )`
+   `{`
+   	`printf("arprequest: pool is null  %d \r\n", socketid);`
+	`*m = NULL;`
+	`return;`
+   `}`
+ `*m = rte_pktmbuf_alloc(pktmbuf_pool[socketid]);`
+  `return ;`
+`}`
 
-static inline int send_single_packet(struct rte_mbuf *m, uint8_t port)
-{
-	uint32_t lcore_id;
-	uint16_t len;
-	struct lcore_conf *qconf;
-	lcore_id = rte_lcore_id();
-	qconf = &lcore_conf[lcore_id];
-	len = qconf->tx_mbufs[port].len;
-	qconf->tx_mbufs[port].m_table[len] = m;
-	len++;
+`static inline int send_single_packet(struct rte_mbuf *m, uint8_t port)`
+`{`
+	`uint32_t lcore_id;`
+	`uint16_t len;`
+	`struct lcore_conf *qconf;`
+	`lcore_id = rte_lcore_id();`
+	`qconf = &lcore_conf[lcore_id];`
+	`len = qconf->tx_mbufs[port].len;`
+	`qconf->tx_mbufs[port].m_table[len] = m;`
+	`len++;`
 
-	/* enough pkts to be sent */
-	if (unlikely(len == MAX_PKT_BURST)) {
-		send_burst(qconf, MAX_PKT_BURST, port);
-		len = 0;
-	}
+	`/* enough pkts to be sent */`
+	`if (unlikely(len == MAX_PKT_BURST)) {`
+		`send_burst(qconf, MAX_PKT_BURST, port);`
+		`len = 0;`
+	`}`
 
-	qconf->tx_mbufs[port].len = len;
-	return 0;
-}
+	`qconf->tx_mbufs[port].len = len;`
+	`return 0;`
+`}`

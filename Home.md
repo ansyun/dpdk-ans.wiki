@@ -1,5 +1,5 @@
 ### NETDP overview
-NETDP provide a userspace TCP/IP stack for use with DPDK.
+NETDP provide a userspace TCP/IP stack for use with DPDK. NETDP is a static library which can be compiled with your App. You can add or delete ether interface, IP address and static routing from NETDP. You App can forward traffic to NETDP.
 
     |-------| |----------------------------| 
     |       | | NETDP                      | 

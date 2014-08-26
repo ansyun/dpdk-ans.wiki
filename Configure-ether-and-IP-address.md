@@ -14,7 +14,7 @@ Your app can add multi ethernet interface based on your ethernet port and also c
     //Add IP address 2.2.2.2/24 on eth3 interface.
     netdp_enet_intf_add_ipaddr((caddr_t)ifname, 0x02020202, 0x00ffffff);
 
-    // If want to show all ethernet interface and IP address, could invoke this function.
+    // Could use this function to show all ethernet interface and IP address.
     netdp_enet_intf_show();
 
 

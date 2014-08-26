@@ -1,5 +1,5 @@
 # NETDP overview
-NETDP is porting from FreeBSD network
+NETDP provide a userspace TCP/IP stack for use with DPDK.
 
     |-------| |----------------------------| 
     |       | | NETDP                      | 

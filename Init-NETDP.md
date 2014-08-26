@@ -2,14 +2,17 @@ When your app startup, shall initialize netdp after DPDK init.
 Example code:
 
 /* Include head file */
+
 #include "netdp_init.h"  
 
 /* Init ethernet table, IP address table and routing table */
+
 netdp_init();
 
 /* Register a function for NETDP to malloc rte_mbuf from mbuf pool. for example alloc_mbuf.
  * Register a function for NETDP to send packet to ether queue.
  */
+
 netdp_register(send_single_packet,  alloc_mbuf);
 
 void alloc_mbuf(uint8_t lcore_id, struct rte_mbuf **m)

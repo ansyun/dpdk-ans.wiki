@@ -1,4 +1,4 @@
-# NETDP overview
+### NETDP overview
 NETDP provide a userspace TCP/IP stack for use with DPDK.
 
     |-------| |----------------------------| 
@@ -15,4 +15,17 @@ NETDP provide a userspace TCP/IP stack for use with DPDK.
     |               DPDK                   | 
     |--------------------------------------| 
 
+* How to compile APP with netdp lib?
+Please refer to ..
 
+* How to Init netdp lib in APP?
+Please refer to ..
+
+* How to configure eth in APP?
+Please refer to ..
+
+* How to configure IP in APP?
+Please refer to ..
+
+* How to configure routing in APP?
+Please refer to ..

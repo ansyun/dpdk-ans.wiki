@@ -25,7 +25,7 @@ Please refer to ["Init netdp in app" page](https://github.com/dpdk-net/netdp/wik
 
 * How to configure ethernet and IP address in APP?
   
-Please refer to ..
+Please refer to ["Configure ether and IP address in app" page](https://github.com/dpdk-net/netdp/wiki/Configure-ether-and-IP-address)
 
 * How to configure routing in APP?
   Please refer to ..

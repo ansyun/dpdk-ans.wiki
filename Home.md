@@ -21,7 +21,7 @@ Please refer to ["compile app with netdp" page](https://github.com/dpdk-net/netd
 
 * How to Init netdp lib in APP?
   
-Please refer to ..
+Please refer to ["Init netdp in app" page](https://github.com/dpdk-net/netdp/wiki/Init-NETDP)
 
 * How to configure ether in APP?
   

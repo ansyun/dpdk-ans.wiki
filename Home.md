@@ -17,7 +17,7 @@ NETDP provide a userspace TCP/IP stack for use with DPDK. NETDP is a static libr
 
 * How to compile APP with netdp lib?
   
-Please refer to ..
+Please refer to ["compile app with netdp" page](https://github.com/dpdk-net/netdp/wiki/Compile-APP-with-netdp)
 
 * How to Init netdp lib in APP?
   

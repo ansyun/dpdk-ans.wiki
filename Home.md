@@ -23,7 +23,7 @@ Please refer to ..
   
 Please refer to ..
 
-* How to configure eth in APP?
+* How to configure ether in APP?
   
 Please refer to ..
 

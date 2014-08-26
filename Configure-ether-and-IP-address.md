@@ -6,8 +6,16 @@ Your app can add multi ethernet interface based on your ethernet port and also c
     #include "netdp_enet_config.h"
     #include "netdp_enet.h"
 
-    //Init ethernet table, IP address table and routing table.
-    netdp_init();
-    //Register a function for NETDP to malloc rte_mbuf from mbuf pool.
-    //Register a function for NETDP to send packet to ether queue.
-    netdp_register(send_single_packet,  alloc_mbuf);
+    uint8_t *ifname = "eth3";
+
+    //Add a ethernet interface based on portid.
+    netdp_enet_add_intf(portid,  ifname, &ports_eth_addr[portid]);
+
+    //Add IP address 2.2.2.2/24 on eth3 interface.
+    netdp_enet_intf_add_ipaddr((caddr_t)ifname, 0x02020202, 0x00ffffff);
+
+    // If want to show all ethernet interface and IP address, could invoke this function.
+    netdp_enet_intf_show();
+
+
+

@@ -1,14 +1,17 @@
-When your app startup, shall initialize netdp after DPDK init.
-Example code:
+In your APP initialize code, shall add below code to initialize netdp and register a hook for netdp to malloc rte_mbuf, a hook for netdp to send packets to ethernet queue.
+
+    Example code as below:
 
     //Include head file
     #include "netdp_init.h"
+
     //Init ethernet table, IP address table and routing table.
     netdp_init();
-    //Register a function for NETDP to malloc rte_mbuf from mbuf pool. for example alloc_mbuf.
+    //Register a function for NETDP to malloc rte_mbuf from mbuf pool.
     //Register a function for NETDP to send packet to ether queue.
     netdp_register(send_single_packet,  alloc_mbuf);
 
+    // example for malloc a rte_mbuf from mbuf pool
     void alloc_mbuf(uint8_t lcore_id, struct rte_mbuf **m)
     {
         int socketid = 0;
@@ -26,23 +29,24 @@ Example code:
         *m = rte_pktmbuf_alloc(pktmbuf_pool[socketid]);
         return ;
     }
-
+    
+    // example for sending packet to ether queue. 
     static inline int send_single_packet(struct rte_mbuf *m, uint8_t port) 
     {
-	uint32_t lcore_id;
-	uint16_t len;
-	struct lcore_conf *qconf;
-	lcore_id = rte_lcore_id();
-	qconf = &lcore_conf[lcore_id];
-	len = qconf->tx_mbufs[port].len;
-	conf->tx_mbufs[port].m_table[len] = m;
-	len++;
+        uint32_t lcore_id;
+        uint16_t len;
+        struct lcore_conf *qconf;
+        lcore_id = rte_lcore_id();
+        qconf = &lcore_conf[lcore_id];
+        len = qconf->tx_mbufs[port].len;
+        conf->tx_mbufs[port].m_table[len] = m;
+        len++;
 
-	/* enough pkts to be sent */
-	if (unlikely(len == MAX_PKT_BURST)) {
+        /* enough pkts to be sent */
+        if (unlikely(len == MAX_PKT_BURST)) {
 	    send_burst(qconf, MAX_PKT_BURST, port);
 	    len = 0;
-	 }
-	qconf->tx_mbufs[port].len = len;
-	return 0;
+        }
+        qconf->tx_mbufs[port].len = len;
+        return 0;
     }

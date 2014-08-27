@@ -31,3 +31,4 @@ Please refer to ["Configure ether and IP address in app" page](https://github.co
   Please refer to ["Configure static routing in app" page](https://github.com/dpdk-net/netdp/wiki/Configure-routing)
 
 ###  Demo
+  Please refer to ["Demo" page](https://github.com/dpdk-net/netdp/wiki/Demo)

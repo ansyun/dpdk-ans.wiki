@@ -105,9 +105,9 @@ add IP on device
 arprequest start 
 Initializing rx queues on lcore 0 ... rxq=0,0,0 
 
-**eth3 HWaddr 30:00:0c:29:17:4d**
-		**inet addr:2.2.2.2**
-**add static route **
+eth3 HWaddr 30:00:0c:29:17:4d
+		inet addr:2.2.2.2
+add static route
 
 Destination		Gateway		Netmask			Flags		Iface
 2.2.2.0		*		255.255.255.0		U C 		0

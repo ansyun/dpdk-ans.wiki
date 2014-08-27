@@ -28,4 +28,4 @@ Please refer to ["Init netdp in app" page](https://github.com/dpdk-net/netdp/wik
 Please refer to ["Configure ether and IP address in app" page](https://github.com/dpdk-net/netdp/wiki/Configure-ether-and-IP-address)
 
 ###  How to configure routing in APP?
-  Please refer to ..
+  Please refer to ["Configure static routing in app" page](https://github.com/dpdk-net/netdp/wiki/Configure-routing)

@@ -4,7 +4,6 @@ Your app can add multi ethernet interface based on your ethernet port and also c
 
     //Include head file
     #include "netdp_enet_config.h"
-    #include "netdp_enet.h"
 
     uint8_t *ifname = "eth3";
 

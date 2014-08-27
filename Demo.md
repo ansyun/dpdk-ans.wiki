@@ -142,7 +142,7 @@ PING 2.2.2.2 (2.2.2.2) 56(84) bytes of data.
 ```
 * tcpdump icmp packets on VM2
 ```
-$ sudo tcpdump  -i eth0 -s 0 icmp -nn
+$ sudo tcpdump  -i eth1 -s 0 icmp -nn
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on eth0, link-type EN10MB (Ethernet), capture size 65535 bytes
 05:08:19.879388 IP 2.2.2.20 > 2.2.2.2: ICMP echo request, id 2347, seq 119, length 64

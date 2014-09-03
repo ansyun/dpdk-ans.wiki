@@ -19,9 +19,9 @@ NETDP provide a userspace TCP/IP stack for use with DPDK. NETDP is a static libr
   
 Please refer to ["compile app with netdp" page](https://github.com/dpdk-net/netdp/wiki/Compile-APP-with-netdp)
 
-###  How to Init netdp lib in APP?
+###  How to use NETDP in APP?
   
-Please refer to ["Init netdp in app" page](https://github.com/dpdk-net/netdp/wiki/Init-NETDP)
+Please refer to ["Use NETDP in APP" page](https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 
 ###  How to configure ethernet and IP address in APP?
   

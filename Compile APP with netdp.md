@@ -12,6 +12,8 @@
 * Copy librte_netdp directory to your working directly, for example: /home/mytest/netdp/librte_netdp/
 * $ export RTE_NETDP=/home/mytest/netdp
 * Update your app Makefile, add below two lines.
+```
 CFLAGS += -I $(RTE_NETDP)/librte_netdp/include/
 LDLIBS += $(RTE_NETDP)/librte_netdp/librte_netdp.a
+```
 * make your app

@@ -59,3 +59,32 @@ Shall add below code to init NETDP ring. NETDP ring is used to receive/send conf
 #include "netdp_ring.h"
 netdp_ring_init();
 ```
+### 3. Create ether interface in NETDP
+When init port in your APP, shall create corresponding ether interface in NETDP based on the port. Please refer to below code.
+```
+/* initialize all ports */
+for (portid = 0; portid < nb_ports; portid++)
+{
+	nb_rx_queue = get_port_n_rx_queues(portid);
+	n_tx_queue = nb_lcores;
+	if (n_tx_queue > MAX_TX_QUEUE_PER_PORT)
+		n_tx_queue = MAX_TX_QUEUE_PER_PORT;
+	ret = rte_eth_dev_configure(portid, nb_rx_queue,(uint16_t)n_tx_queue, &port_conf);
+	if (ret < 0)
+	   rte_exit(EXIT_FAILURE, "Cannot configure device: err=%d, port=%d\n",ret, portid);
+	rte_eth_macaddr_get(portid, &ports_eth_addr[portid]);
+	.
+	.
+	.
+	 /* add by netdp_team ---start */
+	uint8_t ifname[16];
+	snprintf(ifname, sizeof(ifname), "eth%d", portid);  
+	netdp_intf_add(portid,  ifname, &ports_eth_addr[portid]);
+	/* add by netdp_team ---end */
+	
+}
+
+```
+
+
+

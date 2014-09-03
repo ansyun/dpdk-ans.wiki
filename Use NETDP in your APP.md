@@ -85,6 +85,9 @@ for (portid = 0; portid < nb_ports; portid++)
 }
 
 ```
+### 4 Call NETDP API to handle ring message
 
+
+### 5 Call NETDP API to handle ethernet packets
 
 

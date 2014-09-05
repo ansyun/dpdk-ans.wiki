@@ -85,7 +85,7 @@ for (portid = 0; portid < nb_ports; portid++)
 }
 
 ```
-### 4 Call NETDP API to handle ring message
+### 4. Call NETDP API to handle ring message
 Shall call netdp_ring_handle() API to receive message from ring, and then handle it.
 ```
 while (1) {
@@ -98,7 +98,7 @@ while (1) {
       .
 
 ```
-### 5 Call NETDP API to handle ethernet packets
+### 5. Call NETDP API to handle ethernet packets
 Shall call netdp_enet_input() API to handle the packets after receive packets from queue.
 ```
 /* add by netdp_team ---start */

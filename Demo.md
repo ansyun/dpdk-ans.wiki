@@ -2,7 +2,7 @@
 
     |----------|                |----------|   
     |          |                |          |   
-    |tst_netdp |                |          |   
+    |netdptest |                |          |   
     |          |                |          |   
     |   VM1    |                |   VM2    |   
     | (ubuntu) |                | (ubuntu) |   

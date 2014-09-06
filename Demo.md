@@ -1,4 +1,4 @@
-### Test ENV
+### 1.Test ENV
 
     |----------|                |----------|   
     |          |                |          |   
@@ -22,9 +22,9 @@
 * Add IP address 2.2.2.20/24 on eth1 interface on VM2.
 * Add eth3 interface in DPDK NETDP IP stack, and add IP address 2.2.2.2/24 on eth3 in NETDP IP stack interface by tst_netdp.
 
-### Startup DPDK application--tst_netdp
+### 2. Startup DPDK application--netdptest
 ```
-$ sudo ./tstnetdp -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
+$ sudo ./netdptest -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 
 EAL: Detected lcore 0 as core 0 on socket 0
 EAL: Detected lcore 1 as core 0 on socket 0
@@ -120,7 +120,7 @@ Port 0 Link Up - speed 1000 Mbps - full-duplex
 L3FWD: entering main loop on lcore 0
 L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0
 ```
-### Testing
+### 3. Testing
 * ping 2.2.2.2 from VM2
 ```
 $ ping 2.2.2.2

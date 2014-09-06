@@ -23,7 +23,7 @@ Please refer to ["compile app with netdp" page](https://github.com/dpdk-net/netd
   
 Please refer to ["Use NETDP in APP" page](https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 
-###  How to configure ethernet and IP address by API?
+###  How to configure IP and routing by API?
   
 Please refer to ["Configure IP and routing by API" page](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-API)
 

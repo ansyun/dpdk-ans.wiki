@@ -41,13 +41,13 @@ netdp> ip route add 7.7.7.0/24 via 3.3.3.33
 Add routing successfully
 netdp>
 ```
-### 5. Delete routing 
+### 6. Delete routing 
 ```
 netdp> ip route del 7.7.7.0/24
 Del routing successfully
 netdp>
 ```
-### 6. Show routing 
+### 7. Show routing 
 ```
 netdp> ip route show
 

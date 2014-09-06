@@ -25,10 +25,10 @@ Please refer to ["Use NETDP in APP" page](https://github.com/dpdk-net/netdp/wiki
 
 ###  How to configure ethernet and IP address in APP?
   
-Please refer to ["Configure ether and IP by API" page](https://github.com/dpdk-net/netdp/wiki/Configure-ether-and-IP-by-API)
+Please refer to ["Configure IP and routing by API" page](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-API)
 
-###  How to configure routing in APP?
-  Please refer to ["Configure static routing by API" page](https://github.com/dpdk-net/netdp/wiki/Configure-routing-by-API)
+###  How to configure IP and routing by commands?
+  Please refer to ["Configure IP and routing by commands" page](https://github.com/dpdk-net/netdp/wiki/Configure-routing-by-API)
 
 ###  Demo
   Please refer to ["Demo" page](https://github.com/dpdk-net/netdp/wiki/Demo)

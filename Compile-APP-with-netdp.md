@@ -9,7 +9,7 @@
 
 ### 2. Compile your app with netdp lib
 * Download librte_netdp from [netdb repository](https://github.com/dpdk-net/netdp.git) 
-* Copy librte_netdp directory to your working directly, for example: /home/mytest/netdp/librte_netdp/
+* Copy netdp directory to your working directly, for example: /home/mytest/
 * $ export RTE_NETDP=/home/mytest/netdp
 * Update your app Makefile, add below two lines.
 ```

@@ -102,7 +102,7 @@ while (1) {
 Shall call netdp_enet_input() API to handle the packets after receive packets from queue.
 ```
 /* add by netdp_team ---start */
-netdp_enet_input(pkts_burst[j], portid);
+netdp_packet_handle(pkts_burst[j], portid);
 /* add by netdp_team ---end */
 
 ```

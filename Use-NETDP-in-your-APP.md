@@ -101,6 +101,27 @@ while (1) {
       .
 
 ```
+### 5. Call rte_timer_manage to run timer callback function
+Shall call rte_timer_manage() to check if any timer is timeout, and then run callback function. ARP timer callback function shall be run here.
+```
+while (1) {
+	/*
+	 * Call the timer handler on each core: as we don't
+	 * need a very precise timer, so only call
+	 * rte_timer_manage() every ~10ms (at 2Ghz). In a real
+	 * application, this will enhance performances as
+	 * reading the HPET timer is not efficient.
+	 */
+
+	 timer_cur_tsc = rte_rdtsc();
+	 timer_diff_tsc = timer_cur_tsc - timer_prev_tsc;
+	 if (timer_diff_tsc > TIMER_RESOLUTION_CYCLES) {
+	     rte_timer_manage();
+	     timer_prev_tsc = timer_cur_tsc;
+	}
+
+```
+
 ### 5. Call NETDP API to handle ethernet packets
 Shall call netdp_packet_handle() API to handle the packets after receive packets from queue.
 ```

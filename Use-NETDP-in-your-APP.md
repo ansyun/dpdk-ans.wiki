@@ -19,11 +19,11 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
         if (numa_on)
            socketid = rte_lcore_to_socket_id(lcore_id);
         else 
-   	   socketid = 0;
+           socketid = 0;
         // Allocate a work queue entry
         if(NULL == pktmbuf_pool[socketid] )
         { 
-           printf("arprequest: pool is null  %d \r\n", socketid);
+           printf("alloc_mbuf: Pool is null  %d \r\n", socketid);
            *m = NULL;
 	   return;
         }

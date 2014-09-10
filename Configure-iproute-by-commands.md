@@ -60,3 +60,13 @@ Destination      Gateway          Netmask          Flags   Iface
 7.7.7.0          3.3.3.33         255.255.255.0    U G     eth3
 netdp>
 ```
+### 7. Show ARP
+```
+netdp> ip arp show
+
+NETDP ARP table
+Address          HWtype    HWaddress           Iface
+3.2.2.7          ether     00:0C:29:17:4D:CE   eth3
+3.2.2.7          ether     00:0C:29:17:4D:CE   eth3
+netdp>
+```

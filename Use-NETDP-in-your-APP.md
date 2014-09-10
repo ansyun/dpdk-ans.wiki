@@ -99,7 +99,7 @@ while (1) {
 
 ```
 ### 5. Call NETDP API to handle ethernet packets
-Shall call netdp_enet_input() API to handle the packets after receive packets from queue.
+Shall call netdp_packet_handle() API to handle the packets after receive packets from queue.
 ```
 /* add by netdp_team ---start */
 netdp_packet_handle(pkts_burst[j], portid);

@@ -31,7 +31,7 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
         return ;
     }
     
-    // example for sending packet to ether queue. 
+    // example for sending packet to port queue. 
     static inline int send_single_packet(struct rte_mbuf *m, uint8_t port) 
     {
         uint32_t lcore_id;

@@ -66,7 +66,7 @@ netdp> ip arp show
 
 NETDP ARP table
 Address          HWtype    HWaddress           Iface
-3.2.2.7          ether     00:0C:29:17:4D:CE   eth3
+2.2.2.7          ether     00:0C:29:17:4D:CE   eth3
 3.2.2.7          ether     00:0C:29:17:4D:CE   eth3
 netdp>
 ```

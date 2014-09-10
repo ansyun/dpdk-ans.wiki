@@ -9,7 +9,7 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
     //Init ethernet table, IP address table and routing table.
     netdp_init();
     //Register a function for NETDP to malloc rte_mbuf from mbuf pool.
-    //Register a function for NETDP to send packet to ether queue.
+    //Register a function for NETDP to send packet to port queue.
     netdp_register(send_single_packet,  alloc_mbuf);
 
     // example for malloc a rte_mbuf from mbuf pool

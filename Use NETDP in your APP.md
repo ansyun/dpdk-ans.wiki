@@ -119,10 +119,12 @@ while (1) {
 	     rte_timer_manage();
 	     timer_prev_tsc = timer_cur_tsc;
 	}
-
+      .
+      .
+      .       
 ```
 
-### 5. Call NETDP API to handle ethernet packets
+### 6. Call NETDP API to handle ethernet packets
 Shall call netdp_packet_handle() API to handle the packets after receive packets from queue.
 ```
 /* add by netdp_team ---start */

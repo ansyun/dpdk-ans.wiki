@@ -6,7 +6,10 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
     //Include head file
     #include "netdp_init.h"
 
-    //Init ethernet table, IP address table and routing table.
+    /* init RTE timer library, NETDP need to use timer, so master shall init timer */
+    rte_timer_subsystem_init();
+
+    //Init ethernet table, IP address table, routing table, and a ARP table.
     netdp_init();
     //Register a function for NETDP to malloc rte_mbuf from mbuf pool.
     //Register a function for NETDP to send packet to port queue.

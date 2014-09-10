@@ -1,6 +1,6 @@
 ###  1. Init NETDP TCP/IP stack
 
-After init EAL, shall add below code to init NETDP tcp/ip stack and register a hook for NETDP to malloc rte_mbuf, a hook for NETDP to send packets to ethernet queue.
+After init EAL, shall add below code to init NETDP tcp/ip stack and register a hook for NETDP to malloc rte_mbuf, a hook for NETDP to send packets to port queue.
     Example code as below:
 
     //Include head file

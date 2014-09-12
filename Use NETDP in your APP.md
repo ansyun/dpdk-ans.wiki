@@ -59,7 +59,7 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
 Shall add below code to init NETDP ring. NETDP ring is used to receive/send config message from NETDPCMD
 
 ```
-#include "netdp_ring.h"
+#include "netdp_msg.h"
 netdp_ring_init();
 ```
 ### 3. Create ether interface in NETDP

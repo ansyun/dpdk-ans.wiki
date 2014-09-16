@@ -8,7 +8,7 @@
     | (ubuntu) |                | (ubuntu) |   
     |          |                |          |   
     |          |                |          |   
-    |eth0  eth1|                |eth0  eth1|   
+    |eth0  eth3|                |eth0  eth1|   
     |----------|                |----------|   
        |    |                     |     |      
     |--------------------------------------|   
@@ -20,7 +20,8 @@
 * Run two VM on window7 PC by VMware player.
 * Run DPDK application program(netdptest) on VM1. Bind eth1 device to IGB UIO module.
 * Add IP address 2.2.2.20/24 on eth1 interface on VM2.
-* Add eth3 interface in DPDK NETDP IP stack, and add IP address 2.2.2.2/24 on eth3 in NETDP IP stack interface by netdptest.
+* When netdptest startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
+* Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
 
 ### 2. Startup DPDK application--netdptest
 ```

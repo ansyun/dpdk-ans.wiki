@@ -10,10 +10,10 @@
 ### 2. Compile your app with netdp lib
 * Download librte_netdp from [netdb repository](https://github.com/dpdk-net/netdp.git) 
 * Copy netdp directory to your working directory, for example: /home/mytest/
-* $ export RTE_NETDP=/home/mytest/netdp
+* $ export RTE_ODP=/home/mytest/dpdk-odp
 * Update your app Makefile, add below two lines.
 ```
-CFLAGS += -I $(RTE_NETDP)/librte_netdp/include/
-LDLIBS += $(RTE_NETDP)/librte_netdp/librte_netdp.a
+CFLAGS += -I $(RTE_ODP)/include/
+LDLIBS += $(RTE_ODP)/librte_netdp/librte_netdp.a
 ```
 * make your app

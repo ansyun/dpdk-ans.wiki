@@ -81,7 +81,6 @@ L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0
 ### 3. Startup opendp application -- dpdk-udp
 ```
 $ sudo ./build/dpdk_udp
-[sudo] password for wu:
 RING: Cannot reserve memory
 EAL: Cannot find resource for device
 EAL: Cannot find resource for device

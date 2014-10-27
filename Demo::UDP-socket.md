@@ -23,7 +23,7 @@
 * When netdptest startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 * Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
 
-### 2. Startup DPDK application--netdptest
+### 2. Startup opendp
 ```
 $ sudo ./opendp -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 
@@ -77,3 +77,69 @@ Checking link statusdone
 Port 0 Link Up - speed 1000 Mbps - full-duplex
 L3FWD: entering main loop on lcore 0
 L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0
+
+### 3. Startup opendp application -- dpdk-udp
+```
+$ sudo ./build/dpdk_udp
+[sudo] password for wu:
+RING: Cannot reserve memory
+EAL: Cannot find resource for device
+EAL: Cannot find resource for device
+socket  value 0x0 , errno 0x0, fd 0
+start to bind ip
+bind  value 0x0 , errno 0x0,
+
+### 4. Startup linux udp program -- linux-udp
+$ sudo ./build/linux_udp
+
+### 5. log
+-- linux-udp program receive data from dpdk-udp program, and then print below log.
+```
+Hello, linux_udp, num:9849 !
+Hello, linux_udp, num:9850 !
+Hello, linux_udp, num:9851 !
+Hello, linux_udp, num:9852 !
+Hello, linux_udp, num:9853 !
+Hello, linux_udp, num:9854 !
+Hello, linux_udp, num:9855 !
+
+-- dpdk-udp program receive data from linux-udp program, and then print below log.
+```
+Recv: Hello, dpdk_udp, num:9846 !
+Recv: Hello, dpdk_udp, num:9847 !
+Recv: Hello, dpdk_udp, num:9848 !
+Recv: Hello, dpdk_udp, num:9849 !
+Recv: Hello, dpdk_udp, num:9850 !
+Recv: Hello, dpdk_udp, num:9851 !
+Recv: Hello, dpdk_udp, num:9852 !
+Recv: Hello, dpdk_udp, num:9853 !
+
+-- tcpdump log
+```
+$ sudo tcpdump  -i any -s 0 -nn udp
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on any, link-type LINUX_SLL (Linux cooked), capture size 65535 bytes
+05:25:04.445744 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.446378 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.451611 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.451820 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.452025 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.452864 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.453050 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.453271 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.453423 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.454058 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.454248 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.454434 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.454600 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.455240 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.455648 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.456010 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.456167 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.456417 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.456567 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 24
+05:25:04.457020 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.457168 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 25
+05:25:04.457392 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28
+05:25:04.457578 IP 2.2.2.5.9999 > 2.2.2.2.8888: UDP, length 25
+05:25:04.458026 IP 2.2.2.2.8888 > 2.2.2.5.9999: UDP, length 28

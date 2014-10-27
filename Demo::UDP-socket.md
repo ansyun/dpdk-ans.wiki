@@ -76,9 +76,9 @@ Destination		Gateway		Netmask			Flags		Iface
 Checking link statusdone
 Port 0 Link Up - speed 1000 Mbps - full-duplex
 L3FWD: entering main loop on lcore 0
-L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0
+L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0   
 
-### 3. Startup opendp application -- dpdk-udp
+### 3. Startup opendp application -- dpdk-udp  
 ```
 $ sudo ./build/dpdk_udp
 RING: Cannot reserve memory
@@ -86,13 +86,14 @@ EAL: Cannot find resource for device
 EAL: Cannot find resource for device
 socket  value 0x0 , errno 0x0, fd 0
 start to bind ip
-bind  value 0x0 , errno 0x0,
+bind  value 0x0 , errno 0x0,   
 
 ### 4. Startup linux udp program -- linux-udp
 $ sudo ./build/linux_udp
 
 ### 5. log
--- linux-udp program receive data from dpdk-udp program, and then print below log.
+
+* linux-udp program receive data from dpdk-udp program, and then print below log.
 ```
 Hello, linux_udp, num:9849 !
 Hello, linux_udp, num:9850 !
@@ -102,18 +103,20 @@ Hello, linux_udp, num:9853 !
 Hello, linux_udp, num:9854 !
 Hello, linux_udp, num:9855 !
 
--- dpdk-udp program receive data from linux-udp program, and then print below log.
+* dpdk-udp program receive data from linux-udp program, and then print below log.
 ```
-Recv: Hello, dpdk_udp, num:9846 !
-Recv: Hello, dpdk_udp, num:9847 !
-Recv: Hello, dpdk_udp, num:9848 !
-Recv: Hello, dpdk_udp, num:9849 !
-Recv: Hello, dpdk_udp, num:9850 !
-Recv: Hello, dpdk_udp, num:9851 !
-Recv: Hello, dpdk_udp, num:9852 !
-Recv: Hello, dpdk_udp, num:9853 !
+Recv: Hello, dpdk_udp, num:362 !!
+Recv: Hello, dpdk_udp, num:363 !!
+Recv: Hello, dpdk_udp, num:364 !!
+Recv: Hello, dpdk_udp, num:365 !!
+Recv: Hello, dpdk_udp, num:366 !!
+Recv: Hello, dpdk_udp, num:367 !!
+Recv: Hello, dpdk_udp, num:368 !!
+Recv: Hello, dpdk_udp, num:369 !!
+Recv: Hello, dpdk_udp, num:370 !!
+Recv: Hello, dpdk_udp, num:371 !!
 
--- tcpdump log
+* tcpdump log
 ```
 $ sudo tcpdump  -i any -s 0 -nn udp
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode

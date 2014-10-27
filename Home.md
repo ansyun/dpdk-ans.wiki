@@ -34,4 +34,5 @@ Please refer to ["Configure IP and routing by API" page](https://github.com/dpdk
   Please refer to ["UDP socket" page](https://github.com/opendp/dpdk-odp/wiki/UDP-socket)
 
 ###  Demo
-  Please refer to ["Demo" page](https://github.com/opendp/dpdk-odp/wiki/Demo::IP-forwarding)
+  * IP forwarding["Demo"](https://github.com/opendp/dpdk-odp/wiki/Demo::IP-forwarding)
+  * UDP socket["Demo"](https://github.com/opendp/dpdk-odp/wiki/Demo::UDP-socket)

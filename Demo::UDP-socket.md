@@ -1,7 +1,7 @@
 ### 1. Test ENV
     |----------|                |----------|   
     |          |                |          |   
-    |netdptest |                |          |   
+    | opendp   |                |          |   
     |          |                |          |   
     |   VM1    |                |   VM2    |   
     | (ubuntu) |                | (ubuntu) |   

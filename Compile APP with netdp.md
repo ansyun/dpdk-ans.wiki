@@ -18,6 +18,6 @@ LDLIBS += $(RTE_ODP)/librte_netdp/librte_netdp.a
 ```
 * make your app
 
-### 2. Compile opendb with netdp lib
+### 3. Compile opendb with netdp lib
 * Go to /home/mytestdpdk-odp/opendp/ directory
 * make

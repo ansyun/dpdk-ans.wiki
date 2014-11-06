@@ -20,7 +20,7 @@ int main(void)
 
     int interval;
 
-    ret = netdpsock_init(NETDP_APP_NAME0);
+    ret = netdpsock_init("dpdk_udp");
     if(ret != 0)
         printf("init sock ring failed \n");
 

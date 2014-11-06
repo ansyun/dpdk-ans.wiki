@@ -8,7 +8,7 @@
 *  $ export RTE_TARGET=x86_64-native-linuxapp-gcc
 
 ### 2. Compile your app with netdp lib
-* Download librte_netdp from [netdb repository](https://github.com/dpdk-net/netdp.git) 
+* Download librte_netdp from [netdp repository](https://github.com/dpdk-net/netdp.git) 
 * Copy netdp directory to your working directory, for example: /home/mytest/
 * $ export RTE_ODP=/home/mytest/dpdk-odp
 * Update your app Makefile, add below two lines.
@@ -17,3 +17,7 @@ CFLAGS += -I $(RTE_ODP)/include/
 LDLIBS += $(RTE_ODP)/librte_netdp/librte_netdp.a
 ```
 * make your app
+
+### 2. Compile opendb with netdp lib
+* Go to /home/mytestdpdk-odp/opendp/ directory
+* make

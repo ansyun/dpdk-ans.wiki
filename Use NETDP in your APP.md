@@ -9,31 +9,18 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
     /* init RTE timer library, NETDP need to use timer, so master shall init timer */
     rte_timer_subsystem_init();
 
-    //Init ethernet table, IP address table, routing table, and a ARP table.
-    netdp_init();
-    //Register a function for NETDP to malloc rte_mbuf from mbuf pool.
-    //Register a function for NETDP to send packet to port queue.
-    netdp_register(send_single_packet,  alloc_mbuf);
+    /* Init ethernet table, IP address table, routing table, and a ARP table.
+     * Set max sock connetion, udp connection, sock application user.
+     * Set mbuf pool to netdp.
+    */
+    init_conf.max_sock_conn = 4096;
+    init_conf.max_udp_conn = 2048;
+    init_conf.max_sock_app = 10;
+    netdp_initialize(odp_user_conf.socket_nb, odp_user_conf.lcore_nb, odp_pktmbuf_pool, &init_conf);
 
-    // example for malloc a rte_mbuf from mbuf pool
-    void alloc_mbuf(uint8_t lcore_id, struct rte_mbuf **m)
-    {
-        int socketid = 0;
-        if (numa_on)
-           socketid = rte_lcore_to_socket_id(lcore_id);
-        else 
-           socketid = 0;
-        // Allocate a work queue entry
-        if(NULL == pktmbuf_pool[socketid] )
-        { 
-           printf("alloc_mbuf: Pool is null  %d \r\n", socketid);
-           *m = NULL;
-	   return;
-        }
-        *m = rte_pktmbuf_alloc(pktmbuf_pool[socketid]);
-        return ;
-    }
-    
+    //Register a function for NETDP to send packet to port queue.
+    netdp_register(send_single_packet);
+
     // example for sending packet to port queue. 
     static inline int send_single_packet(struct rte_mbuf *m, uint8_t port) 
     {
@@ -54,47 +41,54 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
         qconf->tx_mbufs[port].len = len;
         return 0;
     }
-### 2. Init NETDP ring
+### 2. Register sock application user
 
-Shall add below code to init NETDP ring. NETDP ring is used to receive/send config message from NETDPCMD
+Shall add below code to register application user name to netdp. Then this application user could establish socket via netdp.
 
 ```
-#include "netdp_msg.h"
-netdp_ring_init();
+netdp_app_register("dpdk_udp");
 ```
 ### 3. Create ether interface in NETDP
 When init port in your APP, shall create corresponding ether interface in NETDP based on the port. Please refer to below code.
 ```
-/* initialize all ports */
-for (portid = 0; portid < nb_ports; portid++)
-{
-	nb_rx_queue = get_port_n_rx_queues(portid);
-	n_tx_queue = nb_lcores;
-	if (n_tx_queue > MAX_TX_QUEUE_PER_PORT)
-		n_tx_queue = MAX_TX_QUEUE_PER_PORT;
-	ret = rte_eth_dev_configure(portid, nb_rx_queue,(uint16_t)n_tx_queue, &port_conf);
-	if (ret < 0)
-	   rte_exit(EXIT_FAILURE, "Cannot configure device: err=%d, port=%d\n",ret, portid);
-	rte_eth_macaddr_get(portid, &ports_eth_addr[portid]);
-	.
-	.
-	.
-	 /* add by netdp_team ---start */
-	uint8_t ifname[16];
-	snprintf(ifname, sizeof(ifname), "eth%d", portid);  
-	netdp_intf_add(portid,  ifname, &ports_eth_addr[portid]);
-	/* add by netdp_team ---end */
-	
-}
+    uint8_t ifname[16];
+    int portid;
+    struct ether_addr eth_addr;
+
+    for(portid= 0; portid < nb_ports; portid++)
+    {
+        /* skip ports that are not enabled */
+        if ((odp_user_conf.port_mask & (1 << portid)) == 0) 
+        {
+            printf("\nSkipping disabled port %d\n", portid);
+            continue;
+        }
+    
+        memset(ifname, 0, sizeof(ifname));
+
+        sprintf(ifname, "eth%d", portid);
+
+        printf("add %s device\r\n", ifname);
+        rte_eth_macaddr_get(portid, &eth_addr);
+
+        netdp_intf_add(portid,  ifname, &eth_addr);
+
+        int ip_addr = 0x02020202;
+        ip_addr += portid;
+
+        printf("add IP %x on device %s \n", ip_addr, ifname);
+        netdp_intf_add_ipaddr((caddr_t)ifname, ip_addr, 0x00ffffff);  
+    }
+
 
 ```
-### 4. Call NETDP API to handle ring message
-Shall call netdp_ring_handle() API to receive message from ring, and then handle it.
+### 4. Call NETDP API to handle message
+Shall handle it.
 ```
 while (1) {
       cur_tsc = rte_rdtsc();
       /* add by netdp_team ---start */
-      netdp_ring_handle();
+      netdp_message_handle(lcore_id);;
       /* add by netdp_team ---end */
       .
       .

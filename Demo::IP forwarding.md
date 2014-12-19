@@ -25,7 +25,7 @@
 
 ### 2. Startup DPDK application--netdptest
 ```
-$ sudo ./netdptest -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
+$ sudo ./opendp -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 
 EAL: Detected lcore 0 as core 0 on socket 0
 EAL: Detected lcore 1 as core 0 on socket 0

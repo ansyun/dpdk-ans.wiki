@@ -23,7 +23,7 @@
 * When netdptest startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 * Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
 
-### 2. Startup DPDK application--netdptest
+### 2. Startup open data plane--opendp
 ```
 $ sudo ./opendp -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 

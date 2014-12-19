@@ -1,5 +1,5 @@
 ### 1. Start netdpcmd
-netdpcmd shall be run after your APP. If your APP is restarted, netdpcmd shall be restarted too.
+netdpcmd shall be run after opendp startup. If opendp is restarted, netdpcmd shall be restarted too.
 ```
 netdp_cmd$ sudo ./build/netdpcmd
 netdp> help

@@ -18,9 +18,6 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
     init_conf.max_sock_app = 10;
     netdp_initialize(odp_user_conf.socket_nb, odp_user_conf.lcore_nb, odp_pktmbuf_pool, &init_conf);
 
-    //Register a function for NETDP to send packet to port queue.
-    netdp_register(send_single_packet);
-
     // example for sending packet to port queue. 
     static inline int send_single_packet(struct rte_mbuf *m, uint8_t port) 
     {
@@ -41,13 +38,7 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
         qconf->tx_mbufs[port].len = len;
         return 0;
     }
-### 2. Register sock application user
 
-Shall add below code to register application user name to netdp. Then this application user could establish socket via netdp.
-
-```
-netdp_app_register("dpdk_udp");
-```
 ### 3. Create ether interface in NETDP
 When init port in your APP, shall create corresponding ether interface in NETDP based on the port. Please refer to below code.
 ```

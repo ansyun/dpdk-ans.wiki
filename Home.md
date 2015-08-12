@@ -1,12 +1,16 @@
 ### NETDP overview
 NETDP provide a userspace TCP/IP stack for use with DPDK. NETDP is a static library which can be compiled with your App. You can add or delete ether interface, IP address and static routing from NETDP. Your App can forward traffic to NETDP.
-
-    |-------| |----------------------------| 
-    |       | | NETDP                      | 
+     
+    |--------------------------------------| 
+    |            APPLICATION               | 
+    |--------------------------------------| 
+    |       | |NETDP                       | 
+    |       | ||--------------------------||
+    |       | ||       SOCKET             || 
     |       | ||--------------------------|| 
-    |       | ||       UDP TCP            || 
+    |       | ||       UDP TCP ICMP       || 
     |       | ||--------------------------|| 
-    |  APP  | ||     ARP IP  ROUTING      || 
+    |  ODP  | ||     ARP IP ROUTING       || 
     |       | ||--------------------------|| 
     |       | ||      Ethernet            || 
     |       | |----------------------------| 

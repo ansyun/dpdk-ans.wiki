@@ -34,7 +34,7 @@ Please refer to ["Configure IP and routing by API" page](https://github.com/dpdk
 ###  How to configure IP and routing by commands?
   Please refer to ["Configure IP and routing by commands" page](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
 
-###  How to establish UDP socket?
+###  How to establish UDP socket with epoll?
   Please refer to ["UDP socket" page](https://github.com/opendp/dpdk-odp/wiki/UDP-socket)
 
 ###  Demo

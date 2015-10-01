@@ -3,8 +3,7 @@ Please refer to below code to establish UDP socket.
 
 Note:
 - Before create socket, shall call netdpsock_init() to init socket lib and register application user to opendp.
-One user name is only for one process.
-- Function netdpsock_recvfrom() is different from traditional socket recvfrom(). It could receive all sockets packets. If no packets are in socket queues, it is blocking.
+- Before run your udp application, shall run opendp with netdp tcp/ip stack.
 - Zero copy packets between opendp and application.
 
 ```

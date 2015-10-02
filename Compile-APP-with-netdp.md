@@ -7,7 +7,7 @@
 *  $ export RTE_SDK=/home/mytest/dpdk
 *  $ export RTE_TARGET=x86_64-native-linuxapp-gcc
 
-### 2. Compile your app with netdp lib
+### 2. Compile your fastpath application with netdp lib
 * Download librte_netdp from [netdp repository](https://github.com/dpdk-net/netdp.git) 
 * Copy netdp directory to your working directory, for example: /home/mytest/
 * $ export RTE_ODP=/home/mytest/dpdk-odp
@@ -18,6 +18,6 @@ LDLIBS += $(RTE_ODP)/librte_netdp/librte_netdp.a
 ```
 * make your app
 
-### 3. Compile opendb with netdp lib
+### 3. Compile example fathpath appliation(opendp) with netdp lib
 * Go to /home/mytestdpdk-odp/opendp/ directory
 * make

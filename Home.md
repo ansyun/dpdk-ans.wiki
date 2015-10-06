@@ -37,6 +37,9 @@ Please refer to ["Configure IP and routing by API" page](https://github.com/dpdk
 ###  How to establish UDP socket with epoll?
   Please refer to ["UDP socket" page](https://github.com/opendp/dpdk-odp/wiki/UDP-socket)
 
+###  How to establish TCP socket with epoll?
+  Please refer to ["TCP socket" page](https://github.com/opendp/dpdk-odp/wiki/TCP-socket)
+
 ###  Demo
   * [IP forwarding Demo](https://github.com/opendp/dpdk-odp/wiki/Demo::IP-forwarding)
   * [UDP socket Demo](https://github.com/opendp/dpdk-odp/wiki/Demo::UDP-socket)

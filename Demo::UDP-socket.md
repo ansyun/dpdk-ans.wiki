@@ -1,7 +1,7 @@
 ### 1. Test ENV
     |----------|                |----------|   
     |          |                |          |   
-    | opendp   |                |          |   
+    |   ans    |                |          |   
     |          |                |          |   
     |   VM1    |                |   VM2    |   
     | (ubuntu) |                | (ubuntu) |   
@@ -17,14 +17,14 @@
     |--------------------------------------|   
 
 * Run two VM on window7 PC by VMware player.
-* Run DPDK application program(opendp) on VM1. Bind eth3 device to IGB UIO module.
+* Run DPDK application program(ans) on VM1. Bind eth3 device to IGB UIO module.
 * Add IP address 2.2.2.5/24 on eth1 interface on VM2.
-* When opendp startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
+* When ans startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 * Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
 
-### 2. Startup opendp
+### 2. Startup ans
 ```
-$ sudo ./opendp -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
+$ sudo ./ans -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 
 EAL: Detected lcore 0 as core 0 on socket 0
 EAL: Detected lcore 1 as core 0 on socket 0
@@ -77,7 +77,7 @@ Port 0 Link Up - speed 1000 Mbps - full-duplex
 L3FWD: entering main loop on lcore 0
 L3FWD:  -- lcoreid=0 portid=0 rxqueueid=0
 ```
-### 3. Startup opendp application -- dpdk-udp
+### 3. Startup ans application -- dpdk-udp
 ```
 $ sudo ./build/dpdk_udp
 RING: Cannot reserve memory

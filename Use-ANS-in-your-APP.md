@@ -1,17 +1,17 @@
-###  1. Init NETDP TCP/IP stack
+###  1. Init ANS TCP/IP stack
 
-After init EAL, shall add below code to init NETDP tcp/ip stack and register a hook for NETDP to malloc rte_mbuf, a hook for NETDP to send packets to port queue.
+After init EAL, shall add below code to init ANS tcp/ip stack and register a hook for ANS to malloc rte_mbuf, a hook for ANS to send packets to port queue.
     Example code as below:
 
     //Include head file
     #include "netdp_init.h"
 
-    /* init RTE timer library, NETDP need to use timer, so master shall init timer */
+    /* init RTE timer library, ANS need to use timer, so master shall init timer */
     rte_timer_subsystem_init();
 
     /* Init ethernet table, IP address table, routing table, and a ARP table.
      * Set max sock connetion, udp connection, sock application user.
-     * Set mbuf pool to netdp.
+     * Set mbuf pool to ANS.
     */
     init_conf.max_sock_conn = 4096;
     init_conf.max_udp_conn = 2048;
@@ -39,8 +39,8 @@ After init EAL, shall add below code to init NETDP tcp/ip stack and register a h
         return 0;
     }
 
-### 3. Create ether interface in NETDP
-When init port in your APP, shall create corresponding ether interface in NETDP based on the port. Please refer to below code.
+### 3. Create ether interface in ANS
+When init port in your APP, shall create corresponding ether interface in ANS based on the port. Please refer to below code.
 ```
     uint8_t ifname[16];
     int portid;
@@ -73,14 +73,14 @@ When init port in your APP, shall create corresponding ether interface in NETDP 
 
 
 ```
-### 4. Call NETDP API to handle message
+### 4. Call ANS API to handle message
 Shall handle it.
 ```
 while (1) {
       cur_tsc = rte_rdtsc();
-      /* add by netdp_team ---start */
+      /* add by ANS TEAM ---start */
       netdp_message_handle(lcore_id);;
-      /* add by netdp_team ---end */
+      /* add by ANS team ---end */
       .
       .
       .
@@ -109,7 +109,7 @@ while (1) {
       .       
 ```
 
-### 6. Call NETDP API to handle ethernet packets
+### 6. Call ANS API to handle ethernet packets
 Shall call netdp_packet_handle() API to handle the packets after receive packets from queue.
 ```
 /* add by netdp_team ---start */

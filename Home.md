@@ -1,31 +1,31 @@
-### NETDP overview
-NETDP provide a userspace TCP/IP stack for use with DPDK. NETDP is a static library which can be compiled with your App. You can add or delete ether interface, IP address and static routing from NETDP. Your App can forward traffic to NETDP.
+### ANS overview
+ANS(accelerated network stack)provide a userspace TCP/IP stack for use with DPDK. ANS is a static library which can be compiled with your App. You can add or delete ether interface, IP address and static routing from ANS. Your App can forward traffic to ANS.
      
-    |--------------------------------------| 
-    |            APPLICATION               | 
-    |--------------------------------------| 
-    |       | |NETDP                       | 
-    |       | ||--------------------------||
-    |       | ||       SOCKET             || 
-    |       | ||--------------------------|| 
-    |       | ||       UDP TCP ICMP       || 
-    |       | ||--------------------------|| 
-    |  ODP  | ||     ARP IP ROUTING       || 
-    |       | ||--------------------------|| 
-    |       | ||      Ethernet            || 
-    |       | |----------------------------| 
-    |-------| |----------------------------| 
-    |--------------------------------------| 
-    |               DPDK                   | 
-    |--------------------------------------| 
+    |------------------------------| 
+    |         APPLICATION          | 
+    |------------------------------| 
+    | |--------------------------| | 
+    | | ANS                      | | 
+    | |--------------------------| | 
+    | |       SOCKET             | | 
+    | |--------------------------| | 
+    | |       UDP TCP ICMP       | | 
+    | |--------------------------| | 
+    | |     ARP IP ROUTING       | | 
+    | |--------------------------| | 
+    | |      Ethernet            | | 
+    | |--------------------------| | 
+    |------------------------------| 
+    |            DPDK              | 
+    |------------------------------| 
 
-###  How to compile APP with netdp lib?
+###  How to compile APP with ANS lib?
   
-Please refer to ["Compile app with netdp" page](https://github.com/dpdk-net/netdp/wiki/Compile-APP-with-netdp)
+Please refer to ["Compile app with ANS" page](https://github.com/dpdk-net/netdp/wiki/Compile-APP-with-netdp)
 
-###  How to use NETDP in APP?
+###  How to use ANS in APP?
   
-Please refer to ["Use NETDP in APP" page](https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
+Please refer to ["Use ANS in APP" page](https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 
 ###  How to configure IP and routing by API?
   

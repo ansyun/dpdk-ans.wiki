@@ -18,6 +18,6 @@ LDLIBS += $(RTE_ANS)/librte_netdp/librte_netdp.a
 ```
 * make your app
 
-### 3. Compile example fathpath appliation(opendp) with ANS lib
-* Go to /home/mytest/dpdk-odp/ANS/ directory
+### 3. Compile example fathpath appliation(ans) with ANS lib
+* Go to /home/mytest/dpdk-odp/ans/ directory
 * make

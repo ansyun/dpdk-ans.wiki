@@ -19,8 +19,8 @@
 * Run two VM on window7 PC by VMware player.
 * Run DPDK application program(ans) on VM1. Bind eth3 device to IGB UIO module.
 * Add IP address 2.2.2.5/24 on eth1 interface on VM2.
-* When ans startup, eth3 interface is added in NETDP IP stack. Refer to [user NETDP in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
-* Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/dpdk-net/netdp/wiki/Configure-iproute-by-commands)
+* When ans startup, eth3 interface is added in ANS IP stack. Refer to [user ANS in APP] (https://github.com/opendp/dpdk-ans/wiki/Use-ANS-in-your-APP)
+* Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/opendp/dpdk-ans/wiki/Configure-iproute-by-commands)
 
 ### 2. Startup ans
 ```

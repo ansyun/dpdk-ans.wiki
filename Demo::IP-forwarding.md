@@ -2,7 +2,7 @@
 
     |----------|                |----------|   
     |          |                |          |   
-    | opendp   |                |          |   
+    |   ANS    |                |          |   
     |          |                |          |   
     |   VM1    |                |   VM2    |   
     | (ubuntu) |                | (ubuntu) |   
@@ -23,9 +23,9 @@
 * When ans startup, eth3 interface is added in ANS IP stack. Refer to [user ANS in APP] (https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
 * Configure IP address 2.2.2.2/24 on eth3. Refer to [configure iproute by commands](https://github.com/opendp/dpdk-ans/wiki/Configure-iproute-by-commands)
 
-### 2. Startup open data plane--opendp
+### 2. Startup accelerated network stack--ans
 ```
-$ sudo ./and -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
+$ sudo ./ans -c 0x1 -n 1 -- -p 0x1 --config="(0,0,0)"
 
 EAL: Detected lcore 0 as core 0 on socket 0
 EAL: Detected lcore 1 as core 0 on socket 0

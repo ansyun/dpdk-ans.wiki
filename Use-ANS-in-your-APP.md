@@ -27,7 +27,7 @@ After init EAL, shall add below code to init ANS tcp/ip stack and register a hoo
         lcore_id = rte_lcore_id();
         qconf = &lcore_conf[lcore_id];
         len = qconf->tx_mbufs[port].len;
-        conf->tx_mbufs[port].m_table[len] = m;
+        qconf->tx_mbufs[port].m_table[len] = m;
         len++;
 
         /* enough pkts to be sent */

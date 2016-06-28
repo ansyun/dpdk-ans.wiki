@@ -21,11 +21,11 @@ ANS(accelerated network stack)provide a userspace TCP/IP stack for use with DPDK
 
 ###  How to compile APP with ANS lib?
   
-Please refer to ["Compile app with ANS" page](https://github.com/dpdk-net/netdp/wiki/Compile-APP-with-netdp)
+Please refer to ["Compile app with ANS" page](https://github.com/opendp/dpdk-ans/wiki/Compile-APP-with-ANS)
 
 ###  How to use ANS in APP?
   
-Please refer to ["Use ANS in APP" page](https://github.com/dpdk-net/netdp/wiki/Use-NETDP-in-your-APP)
+Please refer to ["Use ANS in APP" page](https://github.com/opendp/dpdk-ans/wiki/Use-ANS-in-your-APP)
 
 ###  How to configure IP and routing by API?
   

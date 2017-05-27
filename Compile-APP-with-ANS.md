@@ -8,7 +8,7 @@
 *  $ export RTE_TARGET=x86_64-native-linuxapp-gcc
 
 ### 2. Compile your fastpath application with ANS lib
-* Download librte_ans from [ans repository](https://github.com/opendp/dpdk-ans.git) 
+* Download librte_ans from [ans repository](https://github.com/ansyun/dpdk-ans.git) 
 * Copy ANS directory to your working directory, for example: /home/mytest/
 * $ export RTE_ANS=/home/mytest/dpdk-ans
 * Update your app Makefile, add below two lines.

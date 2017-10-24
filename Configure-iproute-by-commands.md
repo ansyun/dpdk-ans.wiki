@@ -15,9 +15,9 @@ ans>
 ```
 ### 2. Add IP address
 ```
-netdp> ip addr add 3.3.3.3/24 dev eth3
+ans> ip addr add 3.3.3.3/24 dev eth3
 Add IP address successfully
-netdp>
+ans>
 ```
 ### 3. Delete IP address
 ```

@@ -19,9 +19,9 @@ ANS(accelerated network stack)provide a userspace TCP/IP stack for use with DPDK
     |            DPDK              | 
     |------------------------------| 
 
-###  How to compile APP with ANS lib?
+###  How to ANS?
   
-Please refer to ["Compile app with ANS" page](https://github.com/opendp/dpdk-ans/wiki/Compile-APP-with-ANS)
+Please refer to ["Compile ANS" page](https://github.com/opendp/dpdk-ans/wiki/Compile-ANS)
 
 ###  How to use ANS in APP?
   
